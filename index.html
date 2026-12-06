@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#10222B"><title>My Vault</title>
+<style>
+:root{--bg:#E9EEF0;--ink:#10222B;--mut:#5B6F78;--line:#CBD6DA;--acc:#0B6E6E;--bad:#A8321F;--card:#fff}
+@media(prefers-color-scheme:dark){:root{--bg:#0E1A20;--ink:#E6EEF1;--mut:#8EA3AC;--line:#263942;--acc:#3FB6AE;--bad:#FF8A73;--card:#16262E}}
+*{box-sizing:border-box}html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.45 "Avenir Next","Segoe UI",system-ui,sans-serif;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+main{max-width:620px;margin:0 auto;padding:20px 16px 48px}
+header{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:18px}
+h1{font-size:28px;letter-spacing:-.02em;margin:0}
+button,.btn{font:inherit;font-weight:600;border:0;border-radius:10px;padding:12px 16px;background:var(--acc);color:#fff;cursor:pointer;min-height:44px}
+@media(prefers-color-scheme:dark){button,.btn{color:#06201F}}
+button.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+button:disabled{opacity:.4}
+label.btn{display:block;text-align:center;padding:18px;font-size:18px}
+input[type=text],input[type=password],input[type=tel]{width:100%;font:inherit;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);margin:4px 0 14px}
+.field span{font-size:14px;color:var(--mut)}
+#msg{margin:12px 0;min-height:1.4em;color:var(--mut)}#msg.bad{color:var(--bad)}
+#bar{margin:14px 0}#track{height:10px;background:var(--line);border-radius:6px;overflow:hidden}
+#fill{height:100%;width:0;background:var(--acc);transition:width .3s}#barText{font-size:14px;color:var(--mut);margin-top:6px;word-break:break-all}
+ul{list-style:none;padding:0;margin:18px 0 0}
+li{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:10px}
+.nm{font-weight:600;word-break:break-all}.mt{font-size:14px;color:var(--mut);margin:2px 0 10px}.ac{display:flex;gap:8px}
+#ask{position:fixed;inset:0;background:#000a;display:flex;align-items:center;justify-content:center;padding:16px}#ask[hidden]{display:none}
+#askForm{background:var(--card);border-radius:14px;padding:18px;width:100%;max-width:420px}
+.hint{color:var(--mut);font-size:14px}
+</style></head><body><main>
+<header><h1>My Vault</h1><button id="out" class="ghost" type="button">Log out</button></header>
+<p id="msg"></p>
+<section id="login" hidden>
+  <p class="hint">Log in with the Telegram API details from my.telegram.org. They stay on this device only.</p>
+  <label class="field"><span>API ID</span><input id="apiId" type="tel" autocomplete="off"></label>
+  <label class="field"><span>API hash</span><input id="apiHash" type="text" autocomplete="off"></label>
+  <label class="field"><span>Phone number (with country code)</span><input id="phone" type="tel" placeholder="+91…"></label>
+  <button id="go" type="button" style="width:100%">Send login code</button>
+</section>
+<section id="app" hidden>
+  <label class="btn">Upload files<input id="pick" type="file" multiple hidden></label>
+  <p class="hint">Keep this tab open and the phone plugged in while uploading. If it stops, pick the same file again and it resumes.</p>
+  <div id="bar" hidden><div id="track"><div id="fill"></div></div><div id="barText"></div></div>
+  <p id="empty" class="hint" hidden>Nothing here yet. Upload your first video.</p>
+  <ul id="files"></ul>
+</section>
+</main>
+<div id="ask" hidden><form id="askForm"><label class="field"><span id="askLabel"></span><input id="askInput" type="text" autocomplete="off"></label><button style="width:100%">Continue</button></form></div>
+<script src="app.js"></script></body></html>
