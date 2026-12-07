@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en" data-theme="dark"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark"><meta name="theme-color" content="#05070d"><title>My Vault</title>
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png"><link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="manifest" href="manifest.webmanifest">
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Vault">
+<style>
+:root{--font:"OPPO Sans","Google Sans","SF Pro Rounded","Segoe UI Variable","Avenir Next",system-ui,sans-serif;--bg:#05070d;--ink:#eef1f8;--mut:#8a93a8;--glass:rgba(255,255,255,.06);--glass2:rgba(255,255,255,.035);--stroke:rgba(255,255,255,.1);--hi:rgba(255,255,255,.15);--a1:#17b3a6;--a2:#5a6bf2;--bad:#ff6b73;--ok:#3ddc97}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}[hidden]{display:none!important}
+html{background:var(--bg);color-scheme:dark}
+body{margin:0;color:var(--ink);font:15px/1.4 var(--font);padding-top:env(safe-area-inset-top);min-height:100vh;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(60% 36% at 10% 0%,rgba(90,107,242,.25),transparent 70%),radial-gradient(46% 32% at 100% 26%,rgba(23,179,166,.13),transparent 70%),radial-gradient(60% 40% at 50% 105%,rgba(140,90,255,.15),transparent 70%)}
+@keyframes pop{from{opacity:0;transform:translateY(8px) scale(.98)}}@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+main{max-width:760px;margin:0 auto;padding:12px 16px calc(130px + env(safe-area-inset-bottom))}
+.glass{background:var(--glass);border:1px solid var(--stroke);box-shadow:inset 0 1px 0 var(--hi),0 16px 44px rgba(0,0,0,.42);-webkit-backdrop-filter:blur(24px) saturate(150%);backdrop-filter:blur(24px) saturate(150%)}
+header{display:flex;align-items:center;gap:12px;margin:2px 0 18px}.logo{width:44px;height:44px;border-radius:13px;box-shadow:0 8px 20px rgba(0,0,0,.5)}
+h1{font-size:25px;font-weight:650;letter-spacing:-.03em;margin:0;line-height:1}#stats{font-size:12.5px;color:var(--mut);margin-top:4px}.sp{flex:1}
+/* bubble buttons (motion is driven by ui.js) */
+button,.btn{position:relative;isolation:isolate;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 20px;border:0;border-radius:999px;font:600 14.5px/1 var(--font);color:#fff;cursor:pointer;white-space:nowrap;user-select:none;-webkit-user-select:none;
+ background:linear-gradient(135deg,var(--a1),var(--a2));box-shadow:inset 0 1px 1px rgba(255,255,255,.4),inset 0 -9px 16px rgba(10,16,90,.28),0 8px 22px rgba(70,90,235,.32);transition:box-shadow .3s}
+button:not(.chip),.btn{touch-action:none}.chip{touch-action:manipulation}
+button::before,.btn::before{content:"";position:absolute;left:12%;right:12%;top:3%;height:44%;border-radius:999px;background:linear-gradient(180deg,rgba(255,255,255,.22),rgba(255,255,255,0));z-index:-1;pointer-events:none}
+.chip:active,.card:active{transform:scale(.96)}
+button.ghost,.chip{color:var(--ink);background:var(--glass);border:1px solid var(--stroke);box-shadow:inset 0 1px 0 var(--hi),0 6px 18px rgba(0,0,0,.3);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}
+button.ghost::before,.chip::before{opacity:.5}
+button.ghost.on{color:#fff;border-color:transparent;background:linear-gradient(135deg,var(--a1),var(--a2))}
+button.danger{background:linear-gradient(135deg,#ff7a80,#e5484d);box-shadow:inset 0 1px 1px rgba(255,255,255,.4),inset 0 -9px 16px rgba(110,10,25,.28),0 8px 22px rgba(229,72,77,.3)}
+button:disabled{opacity:.4;pointer-events:none}button.sm{min-height:38px;padding:0 15px;font-size:13.5px}button.round{width:42px;min-height:42px;padding:0}
+button svg,.btn svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.chip{min-height:36px;padding:0 16px;font-size:13.5px}.chip.on{color:#fff;border-color:transparent;background:linear-gradient(135deg,var(--a1),var(--a2));box-shadow:inset 0 1px 1px rgba(255,255,255,.4),inset 0 -9px 16px rgba(10,16,90,.28),0 6px 18px rgba(70,90,235,.3)}
+.can-install #install{background:linear-gradient(135deg,var(--a1),var(--a2));border-color:transparent;color:#fff}.is-app #install{display:none}
+input[type=text],input[type=password],input[type=tel],input[type=search],select{width:100%;height:46px;font:inherit;padding:0 18px;border-radius:999px;border:1px solid var(--stroke);background:var(--glass);color:var(--ink);box-shadow:inset 0 1px 0 var(--hi);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);outline:none}
+input::placeholder{color:var(--mut)}input:focus,select:focus{border-color:rgba(90,107,242,.8);box-shadow:0 0 0 4px rgba(90,107,242,.2)}select{width:auto;padding:0 14px}select option{background:#12151f}input[type=range]{accent-color:var(--a2);width:100%}
+.field{display:block;margin-bottom:14px}.field span{display:block;font-size:13px;color:var(--mut);margin:0 0 6px 8px}.field b{color:var(--ink)}.hint{color:var(--mut);font-size:13.5px}
+#msg{margin:0 0 12px;padding:10px 16px;border-radius:18px;background:var(--glass2);border:1px solid var(--stroke);color:var(--mut);font-size:13px}#msg:empty{display:none}#msg.bad{color:var(--bad);border-color:rgba(255,107,115,.4)}
+#net{position:sticky;top:8px;z-index:9;margin-bottom:10px;padding:11px 18px;border-radius:20px;background:rgba(229,72,77,.84);color:#fff;font-size:13.5px;box-shadow:0 10px 26px rgba(229,72,77,.3)}
+#login{padding:24px;border-radius:30px;animation:pop .5s}#login button{width:100%}
+/* transfers */
+#tasks{border-radius:26px;padding:14px 16px 6px;margin-bottom:14px;animation:pop .35s}
+.thead{display:flex;align-items:center;gap:10px;margin-bottom:6px}.thead>div:first-child{flex:1;min-width:0}#tsum{font-weight:650;font-size:15px}#tsub{font-size:12.5px;color:var(--mut);margin-top:2px}
+.tctl{display:flex;gap:6px}.tctl button{min-height:34px;padding:0 13px;font-size:12.5px}
+#tnote{margin:4px 0 6px;padding:8px 12px;border-radius:14px;background:rgba(255,184,77,.12);border:1px solid rgba(255,184,77,.35);color:#ffc978;font-size:12.5px}
+.task{position:relative;padding:11px 0;border-top:1px solid var(--stroke)}.task:first-child{border-top:0}.tt{display:flex;gap:11px;align-items:center}.tt img{width:42px;height:42px;border-radius:12px;object-fit:cover;flex:none}
+.tn{font-weight:600;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-right:78px}.trk{height:6px;background:rgba(255,255,255,.1);border-radius:6px;overflow:hidden;margin:9px 0 6px}
+.fill{height:100%;width:0;border-radius:inherit;background:linear-gradient(90deg,var(--a1),var(--a2));box-shadow:0 0 12px rgba(90,107,242,.6);transition:width .25s}
+.tx{font-size:12px;color:var(--mut);word-break:break-word}.task.bad .tx{color:var(--bad)}.ta{position:absolute;right:0;top:11px;margin:0}.ta button{min-height:30px;padding:0 13px;font-size:12px}
+#pend{padding:14px 16px;border-radius:22px;margin-bottom:14px}#pend .row{display:flex;align-items:center;gap:10px;padding:6px 0}#pend .row span{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:13.5px}#pend .row i{font-style:normal;color:var(--mut);font-size:12px}#pend b{display:block;margin-bottom:4px}
+#tools{display:grid;grid-template-columns:1fr auto;gap:10px;margin-bottom:10px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 12px;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}.chips>*{flex:none}
+#crumb{padding-bottom:8px}#empty{text-align:center;padding:56px 20px;color:var(--mut)}
+#grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}@media(min-width:560px){#grid{grid-template-columns:repeat(3,1fr)}}@media(min-width:900px){main{max-width:980px}#grid{grid-template-columns:repeat(4,1fr)}}
+.card{padding:5px;border-radius:24px;background:var(--glass);border:1px solid var(--stroke);box-shadow:inset 0 1px 0 var(--hi),0 10px 26px rgba(0,0,0,.38);overflow:hidden;cursor:pointer;user-select:none;-webkit-user-select:none;transition:transform .4s cubic-bezier(.3,1.5,.5,1);animation:pop .35s both}
+.card.sel{outline:2px solid var(--a1);outline-offset:-2px}
+.th{position:relative;aspect-ratio:1;border-radius:19px;overflow:hidden;display:flex;align-items:center;justify-content:center;color:#fff}.th::after{content:"";position:absolute;inset:0;background:linear-gradient(160deg,rgba(255,255,255,.2),transparent 46%);pointer-events:none}
+.th img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.ex{position:relative;z-index:1;font-weight:700;font-size:19px;letter-spacing:.02em;text-shadow:0 2px 8px rgba(0,0,0,.3)}
+.ex.play{position:absolute;right:8px;bottom:8px;font-size:11.5px;background:rgba(0,0,0,.5);padding:4px 9px;border-radius:12px;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.chk{position:absolute;z-index:2;left:8px;top:8px;width:25px;height:25px;border-radius:50%;border:2px solid #fff;background:rgba(0,0,0,.3);display:none;font-style:normal;color:#fff;font-size:14px;line-height:21px;text-align:center}body.selecting .chk{display:block}.card.sel .chk{background:linear-gradient(135deg,var(--a1),var(--a2))}.card.sel .chk::after{content:"✓"}
+.nm{padding:9px 7px 0;font-weight:600;font-size:13.5px;word-break:break-all;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.mt{padding:2px 7px 7px;font-size:12px;color:var(--mut)}
+/* bottom bar */
+#dock{background:rgba(10,13,24,.72);position:fixed;left:50%;transform:translateX(-50%);width:100%;max-width:760px;bottom:0;display:grid;grid-template-columns:1fr 78px 1fr;align-items:end;padding:8px 22px calc(8px + env(safe-area-inset-bottom));border-radius:24px 24px 0 0;border-bottom:0;z-index:6}
+#dock .dk{background:none;border:0;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;flex-direction:column;gap:3px;height:52px;min-height:52px;padding:0;font-size:11px;font-weight:500;color:var(--mut);border-radius:18px}#dock .dk::before{display:none}#dock .dk svg{width:23px;height:23px}
+#dock .up{width:56px;height:56px;min-height:56px;padding:0;border-radius:50%;margin:-26px auto 0;box-shadow:inset 0 1px 1px rgba(255,255,255,.45),inset 0 -10px 16px rgba(10,16,90,.3),0 10px 28px rgba(70,90,235,.5),0 0 0 6px rgba(5,7,13,.55)}#dock .up svg{width:28px;height:28px;stroke-width:2.4}
+body.selecting #dock{display:none}
+#selbar{position:fixed;left:14px;right:14px;max-width:640px;margin:0 auto;bottom:calc(12px + env(safe-area-inset-bottom));display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px 12px;border-radius:30px;z-index:7;animation:pop .3s}#selbar button{flex:1;padding:0 10px}#selN{flex:1 0 100%;text-align:center;font-weight:600;font-size:13px;color:var(--mut)}
+.foot{display:flex;justify-content:center;margin-top:24px}
+#viewer{position:fixed;inset:0;z-index:20;background:rgba(5,7,13,.82);-webkit-backdrop-filter:blur(34px) saturate(150%);backdrop-filter:blur(34px) saturate(150%);overflow:auto;padding:calc(14px + env(safe-area-inset-top)) 16px calc(28px + env(safe-area-inset-bottom));animation:pop .3s}
+#viewer>*{max-width:760px;margin-left:auto;margin-right:auto}#vBox{margin-top:14px;margin-bottom:14px;border-radius:28px;padding:8px;min-height:150px;display:grid;place-items:center;text-align:center;background:var(--glass2);border:1px solid var(--stroke);box-shadow:inset 0 1px 0 var(--hi),0 20px 50px rgba(0,0,0,.5)}
+#vBox img,#vBox video,#vBox canvas{max-width:100%;max-height:60vh;border-radius:20px}#vBox audio{width:100%}#vName{font-weight:650;font-size:19px;word-break:break-all;letter-spacing:-.01em}#vInfo{margin:4px 0 16px}
+.vrow{display:flex;gap:10px;flex-wrap:wrap}.vrow>*{flex:1;min-width:92px}.edbar{display:grid;gap:12px;margin-top:14px;text-align:left;width:100%}.edbar label{display:grid;gap:4px;font-size:13.5px;color:var(--mut);padding:0 6px}
+#dim{position:fixed;inset:0;background:#000;z-index:40;color:#555;display:flex;align-items:center;justify-content:center;text-align:center;padding:30px}
+#ask,#settings{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.55);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);display:flex;align-items:center;justify-content:center;padding:16px}
+#askForm,.sheet{width:100%;max-width:420px;padding:22px;border-radius:30px;background:rgba(22,26,40,.74);border:1px solid var(--stroke);box-shadow:inset 0 1px 0 var(--hi),0 24px 70px rgba(0,0,0,.6);-webkit-backdrop-filter:blur(30px) saturate(150%);backdrop-filter:blur(30px) saturate(150%);animation:pop .35s}#askForm button,.sheet>button{width:100%}.sheet h2{margin:0 0 14px;font-size:19px}.sheet>button{margin-top:10px}#speedOut{white-space:pre-line;margin:10px 4px 0}
+</style></head><body><main>
+<header><img class="logo" src="icon-192.png" alt=""><div><h1>Vault</h1><div id="stats">Private cloud on your Telegram</div></div><span class="sp"></span>
+  <button id="cog" class="ghost round" type="button" aria-label="Speed settings"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
+  <button id="install" class="ghost round" type="button" aria-label="Install app"><svg viewBox="0 0 24 24"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg></button></header>
+<div id="net" hidden>No internet. Transfers are paused and continue by themselves when it returns.</div>
+<p id="msg"></p>
+<section id="login" class="glass" hidden>
+  <p class="hint" style="margin-top:0">Log in with the Telegram API details from my.telegram.org. They stay on this device only.</p>
+  <label class="field"><span>API ID</span><input id="apiId" type="tel" autocomplete="off"></label>
+  <label class="field"><span>API hash</span><input id="apiHash" type="text" autocomplete="off"></label>
+  <label class="field"><span>Phone number (with country code)</span><input id="phone" type="tel" placeholder="+91…"></label>
+  <button id="go" type="button">Send login code</button>
+</section>
+<section id="app" hidden>
+  <div id="tasks" class="glass" hidden>
+    <div class="thead"><div><div id="tsum">Transfers</div><div id="tsub"></div></div><div class="tctl"><button id="pause" class="ghost" type="button">Pause</button><button id="dimBtn" class="ghost" type="button">Dim</button><button id="keep" class="ghost" type="button">Awake</button></div></div>
+    <div id="tnote" hidden></div>
+    <div id="list"></div>
+  </div>
+  <div id="pend" class="glass" hidden></div>
+  <div id="tools"><input id="q" type="search" placeholder="Search your vault"><select id="sort"><option value="new">Newest</option><option value="old">Oldest</option><option value="name">Name</option><option value="big">Largest</option></select></div>
+  <div class="chips"><button id="lock" class="ghost sm" type="button">🔒 Encryption</button><button class="chip on" data-k="all">All</button><button class="chip" data-k="image">Photos</button><button class="chip" data-k="video">Videos</button><button class="chip" data-k="other">Other</button><button id="selAll" class="ghost sm" type="button">Select all</button></div>
+  <div id="crumb" class="chips" hidden></div>
+  <p id="empty" hidden></p>
+  <div id="grid"></div>
+  <div class="foot"><button id="out" class="ghost sm" type="button">Log out</button></div>
+  <nav id="dock" class="glass">
+    <button id="newDir" class="ghost dk" type="button"><svg viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M12 11v5M9.5 13.5h5"/></svg>Folder</button>
+    <label class="btn up" aria-label="Upload files"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg><input id="pick" type="file" multiple hidden></label>
+    <button id="selBtn" class="ghost dk" type="button"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l3 3 5-6"/></svg>Select</button>
+  </nav>
+</section>
+</main>
+<div id="selbar" class="glass" hidden><span id="selN"></span><button id="selDl" class="sm">Download</button><button id="selMove" class="sm ghost">Move</button><button id="selDel" class="sm danger">Delete</button><button id="selCancel" class="ghost sm">Done</button></div>
+<div id="viewer" hidden><button id="vClose" class="ghost sm" type="button">← Back</button><div id="vBox"></div><div id="vName"></div><div id="vInfo" class="hint"></div>
+  <div class="vrow"><button id="vDl">Download</button><button id="vEdit" class="ghost" hidden>Edit</button><button id="vRen" class="ghost">Rename</button><button id="vDel" class="danger">Delete</button></div></div>
+<div id="dim" hidden>Uploading…<br>Tap anywhere to wake the screen</div>
+<div id="settings" hidden><div class="sheet"><h2>Speed settings</h2>
+  <label class="field"><span>Parallel connections to Telegram: <b id="lanesV"></b></span><input id="lanes" type="range" min="1" max="12" step="1"></label>
+  <label class="field"><span>Files uploading at the same time: <b id="concV"></b></span><input id="conc" type="range" min="1" max="8" step="1"></label>
+  <button id="speedTest" class="ghost" type="button">Test upload speed</button><p id="speedOut" class="hint"></p><button id="setClose" type="button">Done</button></div></div>
+<div id="ask" hidden><form id="askForm"><label class="field"><span id="askLabel"></span><input id="askInput" type="text" autocomplete="off"></label><button>Continue</button><button id="askAlt" type="button" class="ghost" hidden style="margin-top:10px"></button></form></div>
+<script src="ui.js?v=12"></script><script src="app.js?v=12"></script></body></html>
